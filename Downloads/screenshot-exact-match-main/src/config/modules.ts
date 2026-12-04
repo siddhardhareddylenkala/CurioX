@@ -1,0 +1,148 @@
+import {
+  BookOpen,
+  Bot,
+  BrainCircuit,
+  FlaskConical,
+  FolderOpen,
+  Map,
+  MessageCircle,
+  Puzzle,
+  ScanLine,
+  Shield,
+  Sparkles,
+  Swords,
+  Trophy,
+  Video,
+} from "lucide-react";
+
+export const learningModules = [
+  {
+    id: "learn",
+    name: "AI Learning Studio",
+    shortName: "AI Learning",
+    icon: Bot,
+    category: "Learn",
+    description: "Understand the why, not just the what.",
+    phase: 5,
+    tone: "violet",
+  },
+  {
+    id: "video",
+    name: "AI Video Studio",
+    shortName: "Video Studio",
+    icon: Video,
+    category: "Learn",
+    description: "See complex ideas come to life.",
+    phase: 6,
+    tone: "cyan",
+  },
+  {
+    id: "problems",
+    name: "Problem-Solving Studio",
+    shortName: "Problem Solving",
+    icon: ScanLine,
+    category: "Learn",
+    description: "Build confidence, one step at a time.",
+    phase: 7,
+    tone: "amber",
+  },
+  {
+    id: "map",
+    name: "Knowledge Map",
+    shortName: "Knowledge Map",
+    icon: Map,
+    category: "Learn",
+    description: "Connect concepts. Discover your next step.",
+    phase: 7,
+    tone: "cyan",
+  },
+  {
+    id: "courses",
+    name: "Courses & Learning Paths",
+    shortName: "Courses",
+    icon: BookOpen,
+    category: "Explore",
+    description: "A little structure for your big ambitions.",
+    phase: 8,
+    tone: "violet",
+  },
+  {
+    id: "library",
+    name: "Learning Library",
+    shortName: "My Library",
+    icon: FolderOpen,
+    category: "Explore",
+    description: "Keep your discoveries close.",
+    phase: 9,
+    tone: "amber",
+  },
+  {
+    id: "labs",
+    name: "Virtual Labs",
+    shortName: "Virtual Labs",
+    icon: FlaskConical,
+    category: "Explore",
+    description: "Turn curiosity into hands-on discovery.",
+    phase: 10,
+    tone: "green",
+  },
+  {
+    id: "playground",
+    name: "Brain Playground",
+    shortName: "Brain Playground",
+    icon: Puzzle,
+    category: "Explore",
+    description: "Small puzzles. Wonderful possibilities.",
+    phase: 11,
+    tone: "amber",
+  },
+  {
+    id: "doubts",
+    name: "Doubt Hub",
+    shortName: "Doubt Hub",
+    icon: MessageCircle,
+    category: "Connect",
+    description: "Great questions deserve thoughtful answers.",
+    phase: 12,
+    tone: "cyan",
+  },
+  {
+    id: "guilds",
+    name: "Learning Guilds",
+    shortName: "Guilds",
+    icon: Swords,
+    category: "Connect",
+    description: "Grow together through shared discovery.",
+    phase: 13,
+    tone: "violet",
+  },
+  {
+    id: "achievements",
+    name: "Achievements",
+    shortName: "Achievements",
+    icon: Trophy,
+    category: "Connect",
+    description: "Celebrate meaningful learning milestones.",
+    phase: 13,
+    tone: "amber",
+  },
+] as const;
+
+export type LearningModule = (typeof learningModules)[number];
+export const featuredModules = learningModules.filter((module) =>
+  ["learn", "video", "problems", "labs"].includes(module.id),
+);
+export const journey = [
+  { label: "Understand", icon: BrainCircuit, caption: "Start with the why" },
+  { label: "Visualize", icon: Sparkles, caption: "Bring ideas into focus" },
+  { label: "Practise", icon: ScanLine, caption: "Make it click" },
+  { label: "Apply", icon: FlaskConical, caption: "Explore the real world" },
+  { label: "Improve", icon: Shield, caption: "Keep moving forward" },
+] as const;
+
+export function searchModules(query: string) {
+  const normalized = query.trim().toLowerCase();
+  return learningModules.filter((module) =>
+    `${module.name} ${module.description} ${module.category}`.toLowerCase().includes(normalized),
+  );
+}
